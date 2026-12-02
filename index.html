@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>مسرح السيرك الكبير – Grand Circus Theatre</title>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@400;700;900&family=Cinzel+Decorative:wght@700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0b0506;--red:#7a0f1a;--red2:#4a0710;--gold:#d4af37;--gold2:#f6e27a;--silver:#c8ccd2;--bronze:#cd7f32;--txt:#f3e9d2;--card:#170a0c}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%}
+body{background:var(--bg);color:var(--txt);font-family:'Cairo',sans-serif;overflow-x:hidden;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+h1,h2,h3,.serif{font-family:'Amiri',serif}
+.lights{position:fixed;inset:0;pointer-events:none;z-index:1;overflow:hidden}
+.lights i{position:absolute;top:-20%;width:60vmax;height:120vmax;background:radial-gradient(ellipse at top,rgba(246,226,122,.16),transparent 62%);transform-origin:50% 0;animation:sw 9s ease-in-out infinite alternate}
+.lights i:nth-child(1){left:-10%;--a:-18deg;--b:14deg}.lights i:nth-child(2){right:-10%;--a:16deg;--b:-14deg;animation-delay:-4s}
+@keyframes sw{from{transform:rotate(var(--a))}to{transform:rotate(var(--b))}}
+.page{display:none;position:relative;z-index:2;min-height:100vh;padding:28px 18px 120px;max-width:1100px;margin:auto}
+.page.on{display:block}
+.page.on>*{animation:rise .8s both}.page.on>*:nth-child(2){animation-delay:.12s}.page.on>*:nth-child(3){animation-delay:.24s}
+@keyframes rise{from{opacity:0;transform:translateY(24px)}}
+.ttl{text-align:center;font-size:clamp(28px,6vw,48px);color:var(--gold);text-shadow:0 0 22px rgba(212,175,55,.45);margin-bottom:6px}
+.sub{text-align:center;color:#b9a98a;margin-bottom:26px}
+.orn{display:flex;align-items:center;gap:12px;justify-content:center;color:var(--gold);margin:6px 0 22px}
+.orn:before,.orn:after{content:"";height:1px;width:min(26vw,160px);background:linear-gradient(90deg,transparent,var(--gold),transparent)}
+.btn{font-family:'Cairo';font-weight:700;font-size:18px;cursor:pointer;color:#2a1600;border:0;padding:14px 38px;border-radius:50px;background:linear-gradient(135deg,var(--gold2),var(--gold) 50%,#9a7410);box-shadow:0 0 0 2px #3a2a05,0 0 0 4px var(--gold),0 8px 24px rgba(0,0,0,.6);position:relative;overflow:hidden;transition:.3s}
+.btn:before{content:"";position:absolute;top:0;left:-80%;width:50%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.7),transparent);transform:skewX(-20deg);transition:.6s}
+.btn:hover{transform:translateY(-3px) scale(1.04);box-shadow:0 0 0 2px #3a2a05,0 0 0 4px var(--gold),0 0 32px rgba(246,226,122,.6)}
+.btn:hover:before{left:130%}
+.btn:disabled{opacity:.4;pointer-events:none}
+.btn.ghost{background:transparent;color:var(--gold);box-shadow:inset 0 0 0 2px var(--gold)}
+.back{background:none;border:0;color:var(--gold);font:inherit;cursor:pointer;margin-bottom:10px}
+/* curtain */
+#cur{position:fixed;inset:0;z-index:50;pointer-events:none}
+#cur.shut{pointer-events:auto}
+.pn{position:absolute;top:0;bottom:0;width:50.5%;transition:transform 1.5s cubic-bezier(.65,.02,.2,1);background:repeating-linear-gradient(90deg,#3a050c 0,#9b1626 6%,#c42436 9%,#8a1020 13%,#3a050c 18%);box-shadow:inset 0 -60px 80px rgba(0,0,0,.55),inset 0 60px 60px rgba(0,0,0,.5)}
+.pn:after{content:"";position:absolute;inset:auto 0 0 0;height:14px;background:repeating-linear-gradient(90deg,var(--gold) 0 6px,#8a6a12 6px 9px)}
+#pl{left:0;transform-origin:left;border-radius:0 0 40% 0/0 0 6% 0}#pr{right:0;border-radius:0 0 0 40%/0 0 6% 0}
+#cur:not(.shut) #pl{transform:translateX(-102%) scaleX(.85)}#cur:not(.shut) #pr{transform:translateX(102%) scaleX(.85)}
+#cur:not(.shut) .pn{transition-duration:1.8s}
+#val{position:absolute;top:0;left:0;right:0;height:46px;background:linear-gradient(#5a0a14,#2b0309);border-bottom:5px solid var(--gold);z-index:2;transition:opacity 1s .6s}
+#cur:not(.shut) #val{opacity:0}
+/* landing */
+#land{position:fixed;inset:0;z-index:60;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:20px;transition:opacity 1s,visibility 1s}
+#land.gone{opacity:0;visibility:hidden;pointer-events:none}
+#land:before{content:"";position:absolute;inset:0;background:radial-gradient(circle,rgba(0,0,0,.15),rgba(0,0,0,.7));z-index:-1}
+.logo{width:120px;height:120px;border-radius:50%;border:3px solid var(--gold);display:grid;place-items:center;font-size:58px;background:radial-gradient(#5a0a14,#1a0306);box-shadow:0 0 40px rgba(212,175,55,.6),inset 0 0 20px #000;animation:glow 3s ease-in-out infinite alternate}
+@keyframes glow{to{box-shadow:0 0 70px rgba(246,226,122,.9),inset 0 0 20px #000}}
+#land h1{font-family:'Cinzel Decorative',serif;font-size:clamp(30px,7vw,64px);color:var(--gold2);margin:18px 0 4px;text-shadow:0 3px 0 #5a4005,0 0 30px rgba(212,175,55,.6)}
+#land .ar{font-family:'Amiri';font-size:clamp(22px,4vw,34px);color:#fff1c8;margin-bottom:30px}
+#land .btn{font-size:26px;padding:16px 70px;animation:pulse 2s infinite}
+@keyframes pulse{50%{transform:scale(1.06)}}
+#snd{position:fixed;top:calc(12px + env(safe-area-inset-top,0px));left:12px;z-index:70;background:rgba(0,0,0,.6);color:var(--gold);border:1px solid var(--gold);border-radius:30px;padding:6px 14px;font:inherit;cursor:pointer}
+/* menu */
+.menu{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:24px;margin-top:20px}
+.mb{cursor:pointer;text-align:center;padding:46px 20px;border:2px solid var(--gold);border-radius:14px;background:linear-gradient(160deg,#2a0910,#0f0405);transition:.4s;position:relative;color:inherit;font:inherit}
+.mb:before{content:"";position:absolute;inset:7px;border:1px solid rgba(212,175,55,.45);border-radius:9px}
+.mb:hover{transform:translateY(-8px);box-shadow:0 0 40px rgba(212,175,55,.4)}
+.mb b{display:block;font-family:'Amiri';font-size:34px;color:var(--gold2)}.mb span{font-size:60px;display:block;margin-bottom:8px}.mb small{color:#b9a98a}
+/* shows */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:24px}
+.sh{border:1px solid var(--gold);border-radius:12px;overflow:hidden;background:var(--card);transition:.4s;display:flex;flex-direction:column}
+.sh:hover{transform:translateY(-6px);box-shadow:0 10px 40px rgba(212,175,55,.3)}
+.po{height:190px;display:grid;place-items:center;font-size:80px;position:relative;border-bottom:3px solid var(--gold)}
+.po:after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 50% 0,rgba(255,240,170,.3),transparent 60%)}
+.sh div.in{padding:16px;display:flex;flex-direction:column;gap:8px;flex:1}
+.sh h3{font-size:26px;color:var(--gold2)}.sh p{color:#cdbf9f;font-size:14px;flex:1}.meta{font-size:14px;color:var(--silver)}
+/* tickets */
+.tiers{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:22px;margin-bottom:34px}
+.tier{text-align:center;padding:30px 18px;border-radius:14px;border:2px solid var(--c);background:linear-gradient(160deg,color-mix(in srgb,var(--c) 22%,#120708),#120708);box-shadow:0 0 30px color-mix(in srgb,var(--c) 30%,transparent);transition:.4s}
+.tier:hover{transform:scale(1.04)}
+.tier h3{font-size:30px;color:var(--c)}.tier .pr{font-size:44px;font-weight:900;color:var(--c)}.tier small{display:block;color:#cdbf9f}
+.gold{--c:#e6c34a}.silver{--c:#c8ccd2}.bronze{--c:#cd7f32}
+.map{max-width:520px;margin:auto}
+.stage{margin:0 auto 18px;width:70%;text-align:center;padding:10px;background:linear-gradient(#7a0f1a,#3a0710);border:2px solid var(--gold);border-radius:50% 50% 8px 8px/100% 100% 8px 8px;font-family:'Amiri';font-size:22px;color:var(--gold2);box-shadow:0 -10px 40px rgba(246,226,122,.35)}
+.zone{margin:8px auto;padding:14px;text-align:center;border-radius:12px;border:2px dashed var(--c);color:var(--c);background:color-mix(in srgb,var(--c) 10%,transparent);font-weight:700}
+.zone:nth-of-type(2){width:94%}.zone:nth-of-type(3){width:98%}.zone:nth-of-type(4){width:100%}
+/* seats */
+.hall{overflow-x:auto;padding:10px 0}
+.rows{width:max-content;margin:auto}
+.row{display:flex;align-items:center;gap:6px;margin:6px 0;justify-content:center}
+.rl{width:22px;text-align:center;color:#8a7a5a;font-size:13px}
+.s{width:clamp(22px,6.4vw,34px);height:clamp(22px,6.4vw,34px);border-radius:8px 8px 4px 4px;border:0;cursor:pointer;background:var(--c);opacity:.85;transition:.2s;position:relative;box-shadow:inset 0 -4px 0 rgba(0,0,0,.3)}
+.s.a{margin-inline-end:18px}
+.s:hover:not(.t){transform:scale(1.25);opacity:1;box-shadow:0 0 14px var(--c)}
+.s.t{background:#3a2e2e;cursor:not-allowed;opacity:.6;box-shadow:none}
+.s.t:after{content:"✕";position:absolute;inset:0;display:grid;place-items:center;font-size:12px;color:#8a6a6a}
+.s.sel{background:#fff;box-shadow:0 0 0 3px #e0245e,0 0 18px #fff;opacity:1;transform:scale(1.15)}
+.leg{display:flex;flex-wrap:wrap;gap:14px;justify-content:center;font-size:13px;margin:16px 0;color:#cdbf9f}
+.leg i{display:inline-block;width:14px;height:14px;border-radius:4px;vertical-align:-2px;margin-inline-end:5px;background:var(--c)}
+.bar{position:fixed;bottom:0;left:0;right:0;z-index:20;display:flex;gap:14px;align-items:center;justify-content:space-between;flex-wrap:wrap;padding:12px 18px calc(12px + env(safe-area-inset-bottom,0px));background:linear-gradient(#1a0809,#0b0405);border-top:2px solid var(--gold);display:none}
+.bar.on{display:flex}
+.bar b{color:var(--gold2);font-size:22px}
+/* checkout */
+.box{max-width:640px;margin:auto;padding:26px;border:2px solid var(--gold);border-radius:14px;background:linear-gradient(160deg,#220a0f,#0e0405)}
+.li{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px dashed rgba(212,175,55,.35)}
+.tot{display:flex;justify-content:space-between;font-size:26px;color:var(--gold2);margin:18px 0;font-family:'Amiri';font-weight:700}
+/* digital ticket */
+.tk{display:flex;max-width:760px;margin:0 auto 28px;border-radius:16px;position:relative;background:linear-gradient(135deg,#f6e9c4,#e2c77d 60%,#caa24a);color:#3a0710;box-shadow:0 20px 50px rgba(0,0,0,.7),0 0 40px rgba(212,175,55,.35);animation:pop 1s cubic-bezier(.2,1.4,.4,1) both;overflow:hidden}
+.tk:nth-child(2){animation-delay:.3s}.tk:nth-child(3){animation-delay:.6s}
+@keyframes pop{from{opacity:0;transform:scale(.6) rotate(-6deg) translateY(60px)}}
+.tk:before{content:"";position:absolute;inset:8px;border:2px solid #7a0f1a;border-radius:10px;pointer-events:none}
+.tk .mn{flex:1;padding:26px 28px}
+.tk .st{width:170px;border-inline-start:3px dashed #7a0f1a;padding:20px 10px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:6px;background:rgba(122,15,26,.08)}
+.tk h3{font-size:30px;line-height:1.2;color:#7a0f1a}.tk .cr{font-family:'Cinzel Decorative';font-size:11px;letter-spacing:2px;color:#8a6410}
+.tk dl{display:grid;grid-template-columns:1fr 1fr;gap:10px 14px;margin-top:14px;font-size:14px}.tk dt{font-size:11px;color:#8a6410}.tk dd{font-weight:700}
+.tk .cat{display:inline-block;padding:2px 12px;border-radius:20px;background:#3a0710;color:var(--c);font-weight:700}
+.tk .no{font-weight:900;color:#7a0f1a;font-size:13px}
+#cf{position:fixed;inset:0;z-index:40;pointer-events:none}
+@media(max-width:560px){.tk{flex-direction:column}.tk .st{width:auto;border-inline-start:0;border-top:3px dashed #7a0f1a}}
+@media print{.lights,#cur,#snd,#cf,.noprint{display:none!important}body{background:#fff}}
+</style>
+</head>
+<body>
+<div class="lights"><i></i><i></i></div>
+<button id="snd">🔇 الصوت</button>
+<canvas id="cf"></canvas>
+<div id="cur" class="shut"><div id="val"></div><div class="pn" id="pl"></div><div class="pn" id="pr"></div></div>
+
+<div id="land">
+  <div class="logo">🎪</div>
+  <h1>Grand Circus Theatre</h1>
+  <div class="ar">مسرح السيرك الكبير</div>
+  <button class="btn" id="start">ابدأ</button>
+</div>
+
+<section class="page" id="menu">
+  <h2 class="ttl">أهلاً بكم في مسرحنا الملكي</h2>
+  <div class="orn">✦ ✦ ✦</div>
+  <p class="sub">اختاروا وجهتكم لهذه الأمسية الساحرة</p>
+  <div class="menu">
+    <button class="mb" data-go="shows"><span>🎭</span><b>العروض</b><small>Shows</small></button>
+    <button class="mb" data-go="tickets"><span>🎟️</span><b>الأسعار والفئات</b><small>Tickets &amp; Categories</small></button>
+  </div>
+</section>
+
+<section class="page" id="shows">
+  <button class="back" data-go="menu">→ الرئيسية</button>
+  <h2 class="ttl">عروض الموسم</h2>
+  <div class="orn">✦</div>
+  <div class="grid" id="showGrid"></div>
+</section>
+
+<section class="page" id="tickets">
+  <button class="back" data-go="menu">→ الرئيسية</button>
+  <h2 class="ttl">الأسعار والفئات</h2>
+  <div class="orn">✦</div>
+  <div class="tiers">
+    <div class="tier bronze"><h3>Bronze – البرونزي</h3><div class="pr">100 <small>ريال</small></div><small>المنطقة الوسطى</small></div>
+    <div class="tier silver"><h3>Silver – الفضي</h3><div class="pr">200 <small>ريال</small></div><small>المنطقة الخلفية</small></div>
+    <div class="tier gold"><h3>Gold VIP – الذهبي</h3><div class="pr">300 <small>ريال</small></div><small>مقدمة المسرح، الأقرب للمنصة</small></div>
+  </div>
+  <h2 class="ttl" style="font-size:30px">مخطط المسرح</h2>
+  <div class="map">
+    <div class="stage">المنصة</div>
+    <div class="zone gold">Gold VIP – الصفوف A–C – 300 ريال</div>
+    <div class="zone bronze">Bronze – الصفوف D–G – 100 ريال</div>
+    <div class="zone silver">Silver – الصفوف H–K – 200 ريال</div>
+  </div>
+  <p style="text-align:center;margin-top:28px"><button class="btn" data-go="shows">احجز الآن</button></p>
+</section>
+
+<section class="page" id="seats">
+  <button class="back" data-go="shows">→ العروض</button>
+  <h2 class="ttl" id="seatTtl"></h2>
+  <p class="sub" id="seatSub"></p>
+  <div class="stage" style="max-width:420px">المنصة</div>
+  <div class="hall"><div class="rows" id="rows"></div></div>
+  <div class="leg">
+    <span class="gold"><i></i>Gold VIP 300</span><span class="bronze"><i></i>Bronze 100</span><span class="silver"><i></i>Silver 200</span>
+    <span><i style="background:#3a2e2e"></i>محجوز</span><span><i style="background:#fff;box-shadow:0 0 0 2px #e0245e"></i>مقعدك</span>
+  </div>
+</section>
+<div class="bar" id="bar"><div>المقاعد: <b id="bc">0</b> &nbsp; الإجمالي: <b id="bt">0</b> ريال</div><button class="btn" id="toCk" disabled>متابعة الحجز</button></div>
+
+<section class="page" id="checkout">
+  <button class="back" data-go="seats">→ تعديل المقاعد</button>
+  <h2 class="ttl">تأكيد الحجز</h2>
+  <div class="orn">✦</div>
+  <div class="box" id="ckBox"></div>
+</section>
+
+<section class="page" id="ticket">
+  <h2 class="ttl">🎉 تم الحجز بنجاح 🎉</h2>
+  <p class="sub" id="bk"></p>
+  <div id="tkList"></div>
+  <p style="text-align:center" class="noprint"><button class="btn ghost" onclick="window.print()">طباعة</button> &nbsp; <button class="btn" data-go="menu">العودة للرئيسية</button> &nbsp; <button class="btn ghost" id="again">🎊 احتفال</button></p>
+</section>
+
+<script>
+const SHOWS=[
+ {id:1,n:'ليلة الألعاب النارية',d:'سيرك ملكي يجمع البهلوانيين ونيران الاستعراض في ليلة لا تُنسى.',date:'2026-12-18',t:'8:00 مساءً',e:'🔥',g:['#7a0f1a','#2a0510']},
+ {id:2,n:'سيمفونية الأقنعة',d:'أوبرا مسرحية غامضة تتراقص فيها الأقنعة البندقية على أنغام الكمان.',date:'2026-12-22',t:'9:00 مساءً',e:'🎭',g:['#3a1a5a','#12051e']},
+ {id:3,n:'ساحر القرن',d:'عروض خفة اليد والأوهام الكبرى مع أمهر سحرة المسرح الكلاسيكي.',date:'2026-12-26',t:'7:30 مساءً',e:'🎩',g:['#0f3a4a','#04141a']},
+ {id:4,n:'حلم الأكروبات',d:'تحليق في الهواء على الأرجوحة العالية وأداء جماعي مبهر للعائلة.',date:'2026-12-30',t:'6:30 مساءً',e:'🤹',g:['#8a5a10','#2a1604']}];
+const CATS={gold:{n:'Gold VIP',p:300},silver:{n:'Silver',p:200},bronze:{n:'Bronze',p:100}};
+const ROWS=[...'ABCDEFGHIJK'].map((r,i)=>({r,c:i<3?'gold':i<7?'bronze':'silver'}));
+const COLS=12;
+let S={show:null,sel:[],booked:{},tickets:null,bk:null};
+try{const x=JSON.parse(localStorage.getItem('gct')||'null');if(x)S.booked=x.booked||{}}catch(e){}
+const save=()=>{try{localStorage.setItem('gct',JSON.stringify({booked:S.booked}))}catch(e){}};
+const $=s=>document.querySelector(s);const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+/* sound */
+let AC=null,snd=false;
+$('#snd').onclick=()=>{snd=!snd;$('#snd').textContent=snd?'🔊 الصوت':'🔇 الصوت';if(snd&&!AC)try{AC=new(window.AudioContext||window.webkitAudioContext)()}catch(e){snd=false}};
+function tone(f,d=.4,t='sine',v=.08,at=0){if(!snd||!AC)return;const o=AC.createOscillator(),g=AC.createGain();o.type=t;o.frequency.value=f;g.gain.setValueAtTime(v,AC.currentTime+at);g.gain.exponentialRampToValueAtTime(.001,AC.currentTime+at+d);o.connect(g).connect(AC.destination);o.start(AC.currentTime+at);o.stop(AC.currentTime+at+d)}
+const swoosh=()=>[110,140,170].forEach((f,i)=>tone(f,1.2,'triangle',.05,i*.1));
+const fanfare=()=>[523,659,784,1047].forEach((f,i)=>tone(f,.5,'square',.05,i*.14));
+/* navigation with curtain */
+let busy=false,cur='land';
+async function go(p,after){
+  if(busy)return;busy=true;const c=$('#cur');
+  swoosh();c.classList.add('shut');await sleep(1600);
+  document.querySelectorAll('.page').forEach(x=>x.classList.toggle('on',x.id===p));
+  $('#bar').classList.toggle('on',p==='seats');
+  scrollTo(0,0);cur=p;if(after)after();
+  await sleep(250);swoosh();c.classList.remove('shut');await sleep(1700);busy=false;
+  if(p==='ticket')celebrate();
+}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b)go(b.dataset.go)});
+$('#start').onclick=async()=>{
+  if(busy)return;busy=true;fanfare();$('#land').classList.add('gone');
+  document.querySelectorAll('.page').forEach(x=>x.classList.toggle('on',x.id==='menu'));
+  await sleep(500);swoosh();$('#cur').classList.remove('shut');await sleep(1900);busy=false;cur='menu';
+};
+/* shows */
+$('#showGrid').innerHTML=SHOWS.map(s=>`<article class="sh"><div class="po" style="background:linear-gradient(160deg,${s.g[0]},${s.g[1]})">${s.e}</div><div class="in"><h3>${s.n}</h3><p>${s.d}</p><div class="meta">📅 ${new Date(s.date).toLocaleDateString('ar-SA-u-ca-gregory',{day:'numeric',month:'long',year:'numeric'})}<br>🕗 ${s.t}</div><button class="btn" data-book="${s.id}">احجز التذاكر</button></div></article>`).join('');
+document.addEventListener('click',e=>{const b=e.target.closest('[data-book]');if(!b)return;
+  S.show=SHOWS.find(x=>x.id==b.dataset.book);S.sel=[];go('seats',buildSeats)});
+/* seats */
+function hash(s){let h=2166136261;for(const c of s){h^=c.charCodeAt(0);h=Math.imul(h,16777619)}return h>>>0}
+function isTaken(id){const k=S.show.id;if((S.booked[k]||[]).includes(id))return true;return hash(k+id)%100<28}
+function buildSeats(){
+  $('#seatTtl').textContent=S.show.n;
+  $('#seatSub').textContent=`${S.show.date} · ${S.show.t} — اضغط على المقاعد لاختيارها`;
+  $('#rows').innerHTML=ROWS.map(({r,c})=>`<div class="row"><span class="rl">${r}</span>${Array.from({length:COLS},(_,i)=>{const id=r+(i+1),t=isTaken(id);
+    return `<button class="s ${c} ${i==5?'a':''} ${t?'t':''}" style="--c:var(--${c})" data-id="${id}" data-c="${c}" ${t?'disabled':''} aria-label="${id}"></button>`}).join('')}<span class="rl">${r}</span></div>`).join('');
+  upd();
+}
+$('#rows').addEventListener('click',e=>{const b=e.target.closest('.s');if(!b||b.classList.contains('t'))return;
+  const id=b.dataset.id,i=S.sel.indexOf(id);i>-1?S.sel.splice(i,1):S.sel.push(id);b.classList.toggle('sel');tone(i>-1?400:700,.15,'sine',.06);upd()});
+const catOf=id=>ROWS.find(x=>x.r===id[0]).c;
+const total=()=>S.sel.reduce((a,id)=>a+CATS[catOf(id)].p,0);
+function upd(){$('#bc').textContent=S.sel.length;$('#bt').textContent=total();$('#toCk').disabled=!S.sel.length}
+$('#toCk').onclick=()=>go('checkout',buildCk);
+function buildCk(){
+  const l=[...S.sel].sort();
+  $('#ckBox').innerHTML=`<h3 class="serif" style="font-size:28px;color:var(--gold2)">${S.show.n}</h3><p style="color:#b9a98a;margin-bottom:14px">${S.show.date} · ${S.show.t}</p>`+
+  l.map(id=>{const c=catOf(id);return `<div class="li"><span>مقعد ${id} — ${CATS[c].n}</span><b>${CATS[c].p} ريال</b></div>`}).join('')+
+  `<div class="li"><span>عدد التذاكر</span><b>${l.length}</b></div><div class="tot"><span>السعر النهائي</span><span>${total()} ريال</span></div>
+  <button class="btn" style="width:100%" id="confirm">تأكيد الحجز</button>`;
+  $('#confirm').onclick=()=>{
+    if(!S.sel.length)return;
+    S.bk='GCT-'+Math.random().toString(36).slice(2,6).toUpperCase()+'-'+Date.now().toString().slice(-5);
+    S.tickets=[...S.sel].sort();S.booked[S.show.id]=[...(S.booked[S.show.id]||[]),...S.sel];save();
+    const snapshot={show:S.show,list:S.tickets,bk:S.bk};S.sel=[];go('ticket',()=>buildTk(snapshot));
+  };
+}
+/* ticket */
+function qr(seed){const n=21,h=hash(seed);let o='';for(let y=0;y<n;y++)for(let x=0;x<n;x++){const f=(x<7&&y<7)||(x>13&&y<7)||(x<7&&y>13);
+  let on=f?(x%6==0||y%6==0||x%14==0||(x>13&&(x-14)%6==0)||(y>13&&(y-14)%6==0)||((x%14>1&&x%14<5)&&(y%14>1&&y<5||y>15&&y<19))):hash(seed+x+'-'+y+h)%2;
+  if(on)o+=`<rect x="${x}" y="${y}" width="1" height="1"/>`}
+  return `<svg viewBox="0 0 21 21" width="110" height="110" fill="#3a0710" style="background:#fff;padding:5px;border-radius:6px">${o}</svg>`}
+function buildTk({show,list,bk}){
+  $('#bk').innerHTML=`رقم الحجز: <b style="color:var(--gold2);letter-spacing:2px">${bk}</b> — ${list.length} تذكرة`;
+  $('#tkList').innerHTML=list.map((id,i)=>{const c=catOf(id);return `<div class="tk" style="--c:var(--${c})"><div class="mn"><div class="cr">GRAND CIRCUS THEATRE ✦ ADMIT ONE</div><h3>${show.e} ${show.n}</h3>
+  <dl><div><dt>التاريخ</dt><dd>${show.date}</dd></div><div><dt>الوقت</dt><dd>${show.t}</dd></div><div><dt>المقعد</dt><dd>${id}</dd></div><div><dt>الفئة</dt><dd><span class="cat">${CATS[c].n}</span></dd></div><div><dt>السعر</dt><dd>${CATS[c].p} ريال</dd></div><div><dt>رقم التذكرة</dt><dd>${i+1}/${list.length}</dd></div></dl></div>
+  <div class="st">${qr(bk+id)}<div class="no">${bk}</div><div class="cr">SCAN ME</div></div></div>`}).join('');
+}
+$('#again').onclick=celebrate;
+/* confetti */
+const cv=$('#cf'),cx=cv.getContext('2d');let P=[],run=false;
+function size(){cv.width=innerWidth;cv.height=innerHeight}size();addEventListener('resize',size);
+const COL=['#f6e27a','#d4af37','#c8ccd2','#eceff3','#cd7f32','#e0a060'];
+function celebrate(){fanfare();
+  const W=cv.width,H=cv.height;
+  for(const side of[0,1])for(let i=0;i<110;i++){const a=(side?Math.PI-.3-Math.random()*.9:.3+Math.random()*.9)*-1,v=10+Math.random()*16;
+    P.push({x:side?W:0,y:H*.85,vx:Math.cos(a)*v*(side?1:1),vy:Math.sin(a)*v,w:5+Math.random()*7,h:3+Math.random()*6,r:Math.random()*6,vr:Math.random()*.3-.15,c:COL[i%COL.length],life:1})}
+  for(let i=0;i<80;i++)P.push({x:Math.random()*W,y:-20-Math.random()*H*.5,vx:Math.random()*2-1,vy:2+Math.random()*3,w:5+Math.random()*6,h:3+Math.random()*5,r:Math.random()*6,vr:Math.random()*.2-.1,c:COL[i%COL.length],life:1});
+  if(!run){run=true;requestAnimationFrame(tick)}
+}
+function tick(){cx.clearRect(0,0,cv.width,cv.height);
+  P.forEach(p=>{p.vy+=.28;p.vx*=.985;p.x+=p.vx;p.y+=p.vy;p.r+=p.vr;p.life-=.0035;
+    cx.save();cx.globalAlpha=Math.max(p.life,0);cx.translate(p.x,p.y);cx.rotate(p.r);cx.scale(1,Math.cos(p.r*2));cx.fillStyle=p.c;cx.fillRect(-p.w/2,-p.h/2,p.w,p.h);cx.restore()});
+  P=P.filter(p=>p.life>0&&p.y<cv.height+40);
+  if(P.length)requestAnimationFrame(tick);else run=false}
+</script>
+</body>
+</html>
